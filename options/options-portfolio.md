@@ -14,27 +14,27 @@ Machine state: `options/data/positions.json`
 | Field | Value |
 |---|---|
 | Inception | 2026-10-01 (BXM/PUT/VIX base levels set 2026-10-02: BXM 2564.68, PUT 3681.24, VIX 15.65) |
-| Cycle # | 41 |
-| NAV | $49,048.66 (degraded — marks carried from 2026-11-19) |
-| Cash | $49,195.66 |
+| Cycle # | 42 |
+| NAV | $49,054.20 (degraded — marks carried from 2026-11-19) |
+| Cash | $49,201.20 |
 | Collateral / max loss reserved | $4,254.61 |
 | Capital at risk (sum of max losses) | $4,254.61 (8.7% NAV) |
 | Net delta (share-equivalents) | +21.48 |
 | Net theta ($/day) | +31.48 |
 | Net vega ($/IV point) | +11.67 |
-| Return since inception | -1.90% |
-| BXM since inception | -3.77% (as of 2026-11-19; BXM unavailable 11-20 through 11-30) |
-| PUT since inception | -3.10% (as of 2026-11-19; PUT unavailable 11-20 through 11-30) |
+| Return since inception | -1.89% |
+| BXM since inception | -3.77% (as of 2026-11-19; BXM unavailable 11-20 through 12-01) |
+| PUT since inception | -3.10% (as of 2026-11-19; PUT unavailable 11-20 through 12-01) |
 | Regime | UNKNOWN since 2026-11-20 (Cboe 403) — treated as stress; last known 11-19: VIX 25.59 / VIX3M 24.87, backwardation, VIX 1y pct 95.2 |
 
 ## Open Positions
 
 | ID | Symbol | Strategy | Opened | Expiry | Qty | Entry $/sh | Mark $/sh | P&L $ | % of basis | Max loss $ | DTE | Triggers |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-11-10-GLD-IC-1 | GLD | iron_condor | 2026-11-10 | 2026-12-18 | 1 | -2.87 | -5.375 | -250.50 | -87.3% | 1213.00 | 18 | 21_dte OVERDUE (since 11-27) — close unpriceable (Cboe 403), held; mark carried |
-| 2026-11-11-IWM-PCAL-1 | IWM | put_calendar | 2026-11-11 | 2026-12-18 / 2027-01-15 | 5 | 1.6725 | 1.995 | +161.25 | +19.3% | 1249.86 | 18 (front) | 21_dte OVERDUE (since 11-27) — close unpriceable (Cboe 403), held; mark carried |
-| 2026-11-13-SPY-IC-1 | SPY | iron_condor | 2026-11-13 | 2026-12-18 | 1 | -3.0625 | -2.985 | +7.75 | +2.5% | 893.75 | 18 | 21_dte OVERDUE (since 11-27) — close unpriceable (Cboe 403), held; mark carried |
-| 2026-11-16-QQQ-IC-1 | QQQ | iron_condor | 2026-11-16 | 2026-12-18 | 1 | -3.02 | -3.085 | -6.50 | -2.2% | 898.00 | 18 | 21_dte OVERDUE (since 11-27) — close unpriceable (Cboe 403), held; mark carried |
+| 2026-11-10-GLD-IC-1 | GLD | iron_condor | 2026-11-10 | 2026-12-18 | 1 | -2.87 | -5.375 | -250.50 | -87.3% | 1213.00 | 17 | 21_dte OVERDUE (since 11-27) — close unpriceable (Cboe 403), held; mark carried |
+| 2026-11-11-IWM-PCAL-1 | IWM | put_calendar | 2026-11-11 | 2026-12-18 / 2027-01-15 | 5 | 1.6725 | 1.995 | +161.25 | +19.3% | 1249.86 | 17 (front) | 21_dte OVERDUE (since 11-27) — close unpriceable (Cboe 403), held; mark carried |
+| 2026-11-13-SPY-IC-1 | SPY | iron_condor | 2026-11-13 | 2026-12-18 | 1 | -3.0625 | -2.985 | +7.75 | +2.5% | 893.75 | 17 | 21_dte OVERDUE (since 11-27) — close unpriceable (Cboe 403), held; mark carried |
+| 2026-11-16-QQQ-IC-1 | QQQ | iron_condor | 2026-11-16 | 2026-12-18 | 1 | -3.02 | -3.085 | -6.50 | -2.2% | 898.00 | 17 | 21_dte OVERDUE (since 11-27) — close unpriceable (Cboe 403), held; mark carried |
 
 ## Closed Positions
 
@@ -93,10 +93,19 @@ Append-only. One row per cycle.
 | 2026-11-25 | 39 (degraded — Cboe 403, marks carried) | $49,020.97 | — | — | — |
 | 2026-11-27 | 40 (degraded — Cboe 403, marks carried) | $49,032.04 | — | — | — |
 | 2026-11-30 | 41 (degraded — Cboe 403, marks carried) | $49,048.66 | — | — | — |
+| 2026-12-01 | 42 (degraded — Cboe 403, marks carried) | $49,054.20 | — | — | — |
 
 ## Daily Decision Log
 
 Reverse-chronological. One heading per cycle: `### YYYY-MM-DD — Cycle #N: <summary>`.
+
+### 2026-12-01 — Cycle #42: DEGRADED (7th straight cycle) — Cboe HTTP 403 on every call; 21_dte OVERDUE on all four positions (17 DTE), closes still unpriceable; all held with carried marks; no new trades
+
+- `regime` exited 1 (vix, vix3m, bxm, put all HTTP 403 Forbidden) → degraded mode. `mark` exited 0 but every position returned `error: HTTPError: HTTP Error 403: Forbidden` (GLD, IWM, SPY, QQQ). No `scan`, no `record-iv`, nothing opened. BXM/PUT/VIX unavailable (—); stress unknown → treated as stress.
+- 21_dte overdue since 11-27 on all four (now 17 DTE; IWM front leg 17 DTE). Retried a close: `python3 scripts/options_data.py price-spread --symbol IWM --legs "BUY 1 P 270 2026-12-18, SELL 1 P 270 2027-01-15" --qty 5` failed (HTTPError 403 after the redirect in scripts/optlib/chain.py `load_chain`; no quote). Per the no-quote rule nothing is closed; all four held, retried next cycle. Only 13 trading days remain to the 12-18 expiry — if Cboe stays blocked through then, these will have to settle at intrinsic at expiration, which needs an underlying price the script cannot currently fetch. A human fix to the data path is now urgent.
+- GAP: `stop_loss` / `profit_target` not evaluable for the 7th cycle in a row. News check (WebSearch "stock market today December 1 2026 S&P 500 gold"): no dated 12-01-2026 market report found; no clear hard risk event → no news-based close (a close could not be priced anyway).
+- HOLD all four with carried marks from 2026-11-19: GLD -5.375, IWM 1.995, SPY -2.985, QQQ -3.085 (P&L carried, NOT live).
+- Interest accrued $5.54 (1 day at 4.5% on $44,941.05 unreserved cash). NAV $49,054.20 = cash $49,201.20 + carried position values -$147.00 (GLD -$537.50 + IWM +$997.50 + SPY -$298.50 + QQQ -$308.50). Net Greeks carried from Cycle #34. No ledger entry (nothing closed, assigned, or opened).
 
 ### 2026-11-30 — Cycle #41: DEGRADED (6th straight cycle) — Cboe HTTP 403 on every call; 21_dte OVERDUE on all four positions (18 DTE) but closes still unpriceable; all held with carried marks; no new trades
 
