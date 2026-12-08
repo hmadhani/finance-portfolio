@@ -81,8 +81,27 @@ Standardized Options* (theocc.com) — see RESOURCES.md.
 | Correlation (two trades, one bet) | [2026-11-16 OPEN QQQ](#2026-11-16--open-qqq-iron-condor-cycle-32) |
 | Net portfolio vega (a book that is not all short vega) | [2026-11-17 PASS](#2026-11-17--pass-cycle-33) |
 | Breached short strike (defined risk caps the damage) | [2026-11-18 PASS](#2026-11-18--pass-cycle-34) |
+| Settlement at expiration (intrinsic value) | [2026-12-08 PASS](#2026-12-08--pass-cycle-47) |
 
 ## Entries
+
+### 2026-12-08 — PASS (Cycle #47)
+**Decision:** Open nothing today; hold all four positions, and try again next cycle to close them.
+**Market context in plain words:** The data feed is still down. Every request to Cboe (the exchange that publishes option prices) has come back "403 Forbidden" since 2026-11-20, so the program cannot see today's prices, volatility, or Greeks. The market news for today shows a quiet tape and a Federal Reserve (the central bank) decision due Wednesday, but no clear event that changes the four trades.
+**Why this strategy (doing nothing):** Rejected: (1) opening a new trade with no prices: every entry needs a live quote to prove its max loss and that the legs can be filled, so opening blind would break the rules; (2) closing all four at any price: without a quote we would have no way to know the fill, and the 21-day rule that is now overdue cannot be priced. Waiting is the only safe choice, and the rule "missing data means wait" applies.
+**The trade:** None. The four positions keep their carried values (no live prices). Capital at risk stays $4,254.61 (about 8.7% NAV, cap 25%). New positions this week: 0 of 5 (no trades opened).
+**Greeks for the whole book:** Not recomputed (the feed is down). Carried from Cycle #46: delta +21.48, theta +$31.48/day, vega +$11.67 per IV point. Treat these as stale.
+**Concept spotlight:** one new concept, **settlement at expiration**. Every option is worth only its intrinsic value on the expiration day: a put with a 345 strike is worth the amount the stock is *below* 345 (zero if it is above), and a call is worth the amount the stock is *above* its strike. Illustration (hypothetical, not a market price): if GLD settled at 340 on expiry, the short 345 put would be worth $5 per share ($500 per contract) to its owner, and that $500 is owed by the seller. The buyer's option at that strike is exercised automatically if it is in the money, which is why we close *before* expiry (see [2026-10-26 assignment risk](#2026-10-26--pass-cycle-18)). This also explains why a position we cannot close simply settles at intrinsic value on 12-18 if the feed stays dark.
+**What would prove this wrong:** If the four positions had been closed at the 21-day rule when it first fired on 11-27, the carried mark loss on GLD (about -$537.50 at the 11-19 mark) would have been realized then instead of sitting open with no price. If Cboe comes back before 12-18 and the GLD short 345 put is deep in the money, that would show the overdue 21-day close cost us, not a price move alone.
+**Reproduce:**
+```
+python3 scripts/options_data.py --asof 2026-12-08 regime
+python3 scripts/options_data.py --asof 2026-12-08 mark
+python3 scripts/options_data.py --asof 2026-12-08 price-spread --symbol GLD --legs "BUY 1 P 345 2026-12-18;SELL 1 P 335 2026-12-18;BUY 1 C 395 2026-12-18;SELL 1 C 410 2026-12-18" --qty 1
+python3 scripts/options_data.py --asof 2026-12-08 price-spread --symbol IWM --legs "BUY 5 P 270 2026-12-18;SELL 5 P 270 2027-01-15" --qty 5
+python3 scripts/options_data.py --asof 2026-12-08 price-spread --symbol SPY --legs "BUY 1 P 711 2026-12-18;SELL 1 P 701 2026-12-18;BUY 1 C 778 2026-12-18;SELL 1 C 790 2026-12-18" --qty 1
+python3 scripts/options_data.py --asof 2026-12-08 price-spread --symbol QQQ --legs "BUY 1 P 620 2026-12-18;SELL 1 P 609.78 2026-12-18;BUY 1 C 719 2026-12-18;SELL 1 C 731 2026-12-18" --qty 1
+```
 
 ### 2026-11-19 — PASS (Cycle #35)
 **Decision:** Open nothing today; hold all four positions.
