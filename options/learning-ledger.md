@@ -82,8 +82,39 @@ Standardized Options* (theocc.com) — see RESOURCES.md.
 | Net portfolio vega (a book that is not all short vega) | [2026-11-17 PASS](#2026-11-17--pass-cycle-33) |
 | Breached short strike (defined risk caps the damage) | [2026-11-18 PASS](#2026-11-18--pass-cycle-34) |
 | Settlement at expiration (intrinsic value) | [2026-12-08 PASS](#2026-12-08--pass-cycle-47) |
+| Option chain (the full menu of strikes and expiries) | [2026-12-09 PASS](#2026-12-09--pass-cycle-48) |
+| Mid price and the fill haircut | [2026-12-09 PASS](#2026-12-09--pass-cycle-48) |
 
 ## Entries
+
+### 2026-12-09 — PASS (Cycle #48)
+**Decision:** Open nothing today; hold all four positions. The closes that are now overdue could not be priced, so no close was made.
+**Market context in plain words:** The data feed is still down. Every request to Cboe (the exchange that publishes option prices) has failed with "403 Forbidden" since 2026-11-20, so the program cannot see today's option prices, volatility, or Greeks. Today the expiring trades are 9 days from expiry (2026-12-18). A news check found no dated coverage of today's market and no clear hard event that changes the four trades.
+**Why this strategy (doing nothing):** Rejected: (1) closing all four at a guessed price: the program fills closes only from live quotes, so a guessed price would be invented, and the rules forbid it; (2) opening a new trade with no prices: every entry needs a live quote to prove its max loss and that its legs can be filled. Holding past the 21-day rule is a known cost. Waiting is the only choice the rules allow when the data is missing.
+**The trade:** None. The four positions keep their carried values from 2026-11-19 (not live). Capital at risk stays $4,254.61 (about 8.7% of NAV; cap 25%). New positions this week: 0 of 5.
+**Per-position status (carried, not live):**
+
+| Position | Expiry | Days left | Max loss $ | Carried mark $/sh | Status |
+|---|---|---|---|---|---|
+| GLD iron condor | 2026-12-18 | 9 | 1,213.00 | -5.375 | held; 21-DTE close overdue, not priceable |
+| IWM put calendar (front 12-18 / back 2027-01-15) | 2026-12-18 | 9 (front) | 1,249.86 | 1.995 | held; 21-DTE close overdue, not priceable |
+| SPY iron condor | 2026-12-18 | 9 | 893.75 | -2.985 | held; 21-DTE close overdue, not priceable |
+| QQQ iron condor | 2026-12-18 | 9 | 898.00 | -3.085 | held; 21-DTE close overdue, not priceable |
+
+**Greeks for the whole book:** Not recomputed (the feed is down). Carried from Cycle #34: delta +21.48 share-equivalents, theta +$31.48/day, vega +$11.67 per IV point. Treat these as stale; per-position Greeks cannot be priced today.
+**Concept spotlight:** two new concepts, both about what the program needs before it can act.
+- **Option chain.** The chain is the full menu of every strike and expiry for one stock on one day, each with its bid, ask, and open interest. Our program must load the whole chain before it can price any spread. For this trade, closing the GLD condor needs four quotes from the GLD chain, all expiring 2026-12-18: the 345 put, the 335 put, the 395 call, and the 410 call. Today the chain request failed (exit 1 at chain load), so none of those four prices exist, and we cannot close.
+- **Mid price.** The mid is the midpoint between the bid and the ask. The program marks positions at mid, and it fills trades 25% of the way from mid toward the worse side. Hypothetical example, not a market price: bid $0.40, ask $0.60 gives a mid of $0.50 and a width of $0.20; a buy fills at $0.55 and a sell fills at $0.45. Those 5 cents each way are the cost of trading, which is why a closing trade is worth less than the mid suggests.
+**What would prove this wrong:** If the feed returns before 2026-12-18 and the GLD condor's short 345 put is deep in the money, that would show the overdue 21-day close cost us, not a price move alone. If the feed stays dark until expiry, all four settle at intrinsic value on 12-18 without a chance to close, which would prove the data outage cost more than any price move.
+**Reproduce:**
+```
+python3 scripts/options_data.py --asof 2026-12-09 regime
+python3 scripts/options_data.py --asof 2026-12-09 mark
+python3 scripts/options_data.py --asof 2026-12-09 price-spread --symbol GLD --legs "BUY 1 P 345 2026-12-18;SELL 1 P 335 2026-12-18;BUY 1 C 395 2026-12-18;SELL 1 C 410 2026-12-18" --qty 1
+python3 scripts/options_data.py --asof 2026-12-09 price-spread --symbol IWM --legs "BUY 5 P 270 2026-12-18;SELL 5 P 270 2027-01-15" --qty 5
+python3 scripts/options_data.py --asof 2026-12-09 price-spread --symbol SPY --legs "BUY 1 P 711 2026-12-18;SELL 1 P 701 2026-12-18;BUY 1 C 778 2026-12-18;SELL 1 C 790 2026-12-18" --qty 1
+python3 scripts/options_data.py --asof 2026-12-09 price-spread --symbol QQQ --legs "BUY 1 P 620 2026-12-18;SELL 1 P 609.78 2026-12-18;BUY 1 C 719 2026-12-18;SELL 1 C 731 2026-12-18" --qty 1
+```
 
 ### 2026-12-08 — PASS (Cycle #47)
 **Decision:** Open nothing today; hold all four positions, and try again next cycle to close them.
