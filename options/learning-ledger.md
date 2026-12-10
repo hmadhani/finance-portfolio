@@ -84,8 +84,39 @@ Standardized Options* (theocc.com) — see RESOURCES.md.
 | Settlement at expiration (intrinsic value) | [2026-12-08 PASS](#2026-12-08--pass-cycle-47) |
 | Option chain (the full menu of strikes and expiries) | [2026-12-09 PASS](#2026-12-09--pass-cycle-48) |
 | Mid price and the fill haircut | [2026-12-09 PASS](#2026-12-09--pass-cycle-48) |
+| Stale marks (a carried price is an old answer) | [2026-12-10 PASS](#2026-12-10--pass-cycle-49) |
+| Pin risk (expiry-week uncertainty near a short strike) | [2026-12-10 PASS](#2026-12-10--pass-cycle-49) |
 
 ## Entries
+
+### 2026-12-10 — PASS (Cycle #49)
+**Decision:** Open nothing today; hold all four positions. The closes that have been overdue since 11-27 still could not be priced, so no close was made.
+**Market context in plain words:** The data feed is still down. Every request to Cboe (the exchange that publishes option prices) has come back "403 Forbidden" since 2026-11-20, including the regime check, the mark check, and all four closing-price checks this morning. So the program cannot see today's prices, volatility, or Greeks. Today the four trades are 8 days from expiry (2026-12-18). A news check found no dated coverage of today's market and no clear hard event that changes the four trades.
+**Why this strategy (doing nothing):** Rejected: (1) closing all four at a guessed price: fills come only from live quotes, so a guessed price would be invented, and the rules forbid it; (2) opening a new trade with no prices: every entry needs a live quote to prove its max loss and that its legs can be filled. Waiting has a real cost: the 21-day rule has now been overdue for two weeks, and gamma (how fast an option's price reacts to the stock near expiry) keeps rising. Waiting is still the only choice the rules allow when the data is missing.
+**The trade:** None. The four positions keep their carried values from 2026-11-19 (not live). Capital at risk stays $4,254.61 (about 8.7% of NAV; cap 25%). New positions this week: 0 of 5.
+**Per-position status (carried, not live):**
+
+| Position | Expiry | Days left | Max loss $ | Carried mark $/sh | Status |
+|---|---|---|---|---|---|
+| GLD iron condor | 2026-12-18 | 8 | 1,213.00 | -5.375 | held; 21-DTE close overdue, not priceable |
+| IWM put calendar (front 12-18 / back 2027-01-15) | 2026-12-18 | 8 (front) | 1,249.86 | 1.995 | held; 21-DTE close overdue, not priceable |
+| SPY iron condor | 2026-12-18 | 8 | 893.75 | -2.985 | held; 21-DTE close overdue, not priceable |
+| QQQ iron condor | 2026-12-18 | 8 | 898.00 | -3.085 | held; 21-DTE close overdue, not priceable |
+
+**Greeks for the whole book:** Not recomputed (the feed is down). Carried from Cycle #34: delta +21.48 share-equivalents, theta +$31.48/day, vega +$11.67 per IV point. Treat these as stale.
+**Concept spotlight:** two new concepts, both about what to do when the numbers you have are old.
+- **Stale marks.** A mark is the program's price for a position on a given day. A stale mark is an older price carried forward because today's price could not be fetched. Ours are from 2026-11-19, three weeks ago. They tell us what the trades were worth then, not now. For example, the GLD condor's carried value of -$537.50 is right only if nothing has moved since 11-19; the true value stays unknown until a live quote loads. The P&L shown in the Header is a placeholder, not a measurement.
+- **Pin risk.** Options expire at the close on Friday 2026-12-18. If the stock finishes right near a short strike, the seller cannot know until the close (and any assignment notice that follows) whether the short option will be exercised. Our GLD condor has short strikes at 345 (put) and 395 (call), so it is the position where a close near either strike would leave the most uncertainty over the weekend. This is one more reason the overdue 21-day close matters.
+**What would prove this wrong:** If the feed returns before 2026-12-18 and the GLD condor's short 345 put is deep in the money, that would show the overdue 21-day close cost us, not a price move alone. If the feed stays dark until expiry, all four settle at intrinsic value on 12-18 without a chance to close, which would prove the outage cost more than any price move.
+**Reproduce:**
+```
+python3 scripts/options_data.py --asof 2026-12-10 regime
+python3 scripts/options_data.py --asof 2026-12-10 mark
+python3 scripts/options_data.py --asof 2026-12-10 price-spread --symbol GLD --legs "BUY 1 P 345 2026-12-18; SELL 1 P 335 2026-12-18; BUY 1 C 395 2026-12-18; SELL 1 C 410 2026-12-18" --qty 1
+python3 scripts/options_data.py --asof 2026-12-10 price-spread --symbol IWM --legs "BUY 1 P 270 2026-12-18; SELL 1 P 270 2027-01-15" --qty 5
+python3 scripts/options_data.py --asof 2026-12-10 price-spread --symbol SPY --legs "BUY 1 P 711 2026-12-18; SELL 1 P 701 2026-12-18; BUY 1 C 778 2026-12-18; SELL 1 C 790 2026-12-18" --qty 1
+python3 scripts/options_data.py --asof 2026-12-10 price-spread --symbol QQQ --legs "BUY 1 P 620 2026-12-18; SELL 1 P 609.78 2026-12-18; BUY 1 C 719 2026-12-18; SELL 1 C 731 2026-12-18" --qty 1
+```
 
 ### 2026-12-09 — PASS (Cycle #48)
 **Decision:** Open nothing today; hold all four positions. The closes that are now overdue could not be priced, so no close was made.
