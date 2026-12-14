@@ -19,19 +19,19 @@ risk, including potential loss of principal. Always consult with qualified finan
 professionals before making investment decisions.
 ```
 
-## Header (as of 2026-12-11)
+## Header (as of 2026-12-14)
 
 | Metric | Value |
 |---|---|
-| NAV | $93,670.13 |
-| Total return | -6.33% (since inception) |
-| Blended Benchmark (ref) | $92,770.08 (-7.23% since inception; tracking started 2026-11-11 — see note) |
-| SPY (ref) | $702.81 (-8.26% since inception; provisional, see Cycle #68 note) |
-| Cash balance | $9,787.42 (10.45% of NAV) |
-| Stock sleeve | $62,326.13 (66.54% of NAV) |
-| Sector ETF sleeve | $13,651.78 (14.57% of NAV) |
-| Bond sleeve | $7,904.80 (8.44% of NAV) |
-| Cycle # | 68 |
+| NAV | $94,610.00 |
+| Total return | -5.39% (since inception) |
+| Blended Benchmark (ref) | $93,350.25 (-6.65% since inception; tracking started 2026-11-11 — see note) |
+| SPY (ref) | $710.50 (-7.26% since inception; provisional, see Cycle #69 note) |
+| Cash balance | $9,791.04 (10.35% of NAV) |
+| Stock sleeve | $63,158.05 (66.76% of NAV) |
+| Sector ETF sleeve | $13,770.87 (14.56% of NAV) |
+| Bond sleeve | $7,890.04 (8.34% of NAV) |
+| Cycle # | 69 |
 | Glide-Path Phase | Accumulation |
 
 `Cycle #` counts routine cycles that have written this file (one entry per
@@ -46,7 +46,9 @@ at inception, so the anchor is a close proxy but not exact. Price-only (no
 AGG/ACWI distributions). Today (11-12) components: ACWI $156.41, AGG $95.45, GLD
 $353.95. Earlier NAV History rows stay "—" (append-only).
 
-This is Cycle #68 (HEAVY): prices for all 16 holdings, SPY, ACWI, AGG and GLD at the Dec 11 market open (stockanalysis.com quote pages, 9:51-10:07 ET). **Single-source note:** each mark rests on one quote page with no second-source check, and the prints are opening prints, so treat the day's marks as provisional. NAV $93,670.13 (-6.33% since inception) vs blended benchmark $92,770.08 (-7.23%) and SPY $702.81 (-8.26% vs 766.08). Cash accrued 1 calendar day of SGOV-equivalent interest at 4.5%/yr (+$1.21). Relative to the 12-10 verdict prices, no holding moved ±10% (largest: XLK -3.7%, MU -3.5%, ETN -3.3%, GOOGL -5.5%); the news checks found no company-specific event that counts under rule 5, so rule 5 blocked every ADD and TRIM. No Exit Criteria triggered. **Rule 1 note:** GOOGL's 11-11 ADD left the 20-trading-day window today, but no trade was warranted. Several search results for holdings were stale or undated, so the research pass relied on the opening quotes plus a short news check. Today (12-11) benchmark components: ACWI $146.02, AGG $96.40, GLD $338.18. **Upcoming tests:** Micron reports FQ1 on 12-17 (the 12-17 cycle is its first post-print verdict).
+This is Cycle #69 (HEAVY): prices for all 16 holdings, SPY, ACWI, AGG and GLD at the Dec 14 market open (stockanalysis.com quote pages, 9:49-10:07 ET). **Single-source note:** each mark rests on one quote page with no second-source check, and the prints are opening prints, so treat the day's marks as provisional. NAV $94,610.00 (-5.39% since inception) vs blended benchmark $93,350.25 (-6.65%) and SPY $710.50 (-7.26% vs 766.08). Cash accrued 3 calendar days (Fri-Mon) of SGOV-equivalent interest at 4.5%/yr (+$3.62). Relative to the 12-11 verdict prices, no holding moved ±10% (largest: MU +9.7%, AVGO +8.7%, GOOGL +3.5%, PEP +2.9%); the news checks were limited to the quote pages and found no earnings, rating change or material corporate event, so rule 5 blocked every ADD and TRIM. No Exit Criteria triggered. Cash ($9,791) is only ~$330 above the 10% floor, so nothing could be funded and no Step 4 screen was run. Today (12-14) benchmark components: ACWI $147.43, AGG $96.22, GLD $337.21. **Upcoming tests:** Micron reports FQ1 on 12-17.
+
+Prior cycle (#68, HEAVY) detail: prices for all 16 holdings, SPY, ACWI, AGG and GLD at the Dec 11 market open (stockanalysis.com quote pages, 9:51-10:07 ET). **Single-source note:** each mark rests on one quote page with no second-source check, and the prints are opening prints, so treat the day's marks as provisional. NAV $93,670.13 (-6.33% since inception) vs blended benchmark $92,770.08 (-7.23%) and SPY $702.81 (-8.26% vs 766.08). Cash accrued 1 calendar day of SGOV-equivalent interest at 4.5%/yr (+$1.21). Relative to the 12-10 verdict prices, no holding moved ±10% (largest: XLK -3.7%, MU -3.5%, ETN -3.3%, GOOGL -5.5%); the news checks found no company-specific event that counts under rule 5, so rule 5 blocked every ADD and TRIM. No Exit Criteria triggered. **Rule 1 note:** GOOGL's 11-11 ADD left the 20-trading-day window today, but no trade was warranted. Several search results for holdings were stale or undated, so the research pass relied on the opening quotes plus a short news check. Today (12-11) benchmark components: ACWI $146.02, AGG $96.40, GLD $338.18. **Upcoming tests:** Micron reports FQ1 on 12-17 (the 12-17 cycle is its first post-print verdict).
 
 This is Cycle #67 (HEAVY): prices for all 16 holdings, SPY, ACWI, AGG and GLD at the Dec 10 market open (stockanalysis.com quote pages, 9:59-10:07 ET; GOOGL from its own Class A page). **Single-source note:** each mark rests on one quote page with no second-source check, and the prints are early-session, so treat the day's marks as provisional. NAV $94,511.42 (-5.49% since inception) vs blended benchmark $94,258.45 (-5.74%) and SPY $718.32 (-6.23% vs 766.08). Today (12-10) benchmark components: ACWI $149.36, AGG $95.91, GLD $343.68. One trade: AVGO ADD 2 sh after its fiscal Q4 beat and FY27 AI outlook raise (rule 5 met by the earnings print). See the trade log.
 
@@ -237,6 +239,7 @@ cycles before that benchmark was tracked.
 | 2026-12-09 | 66 | $95,137.29 | $95,132.61 | $726.62 |
 | 2026-12-10 | 67 | $94,511.42 | $94,258.45 | $718.32 |
 | 2026-12-11 | 68 | $93,670.13 | $92,770.08 | $702.81 |
+| 2026-12-14 | 69 | $94,610.00 | $93,350.25 | $710.50 |
 
 ---
 
@@ -244,43 +247,64 @@ cycles before that benchmark was tracked.
 
 | Ticker | Type | Theme | Shares | Entry Price | Cost Basis | Current Price | Mkt Value | % NAV | Unrealized G/L |
 |---|---|---|---|---|---|---|---|---|---|
-| AVGO | Stock | AI-Capex | 16 | $354.90 | $5,678.42 | $333.08 | $5,329.28 | 5.69% | -$349.14 (-6.15%) |
-| ETN | Stock | Energy-Transition | 12 | $412.97 | $4,955.64 | $320.65 | $3,847.80 | 4.11% | -$1,107.84 (-22.36%) |
-| COF | Stock | Financials | 35 | $217.40 | $7,609.00 | $171.71 | $6,009.85 | 6.42% | -$1,599.15 (-21.02%) |
-| LLY | Stock | Healthcare-GLP1 | 6 | $1,182.09 | $7,092.54 | $1,375.15 | $8,250.90 | 8.81% | +$1,158.36 (+16.33%) |
-| TJX | Stock | Consumer-Defensive | 35 | $139.48 | $4,881.80 | $136.64 | $4,782.40 | 5.11% | -$99.40 (-2.04%) |
-| GOOGL | Stock | AI-Capex | 17 | $332.93 | $5,659.79 | $264.14 | $4,490.38 | 4.79% | -$1,169.41 (-20.66%) |
-| BALL | Stock | Materials | 106 | $60.97 | $6,462.82 | $65.63 | $6,956.78 | 7.43% | +$493.96 (+7.64%) |
-| PEP | Stock | Consumer-Defensive | 18 | $142.27 | $2,560.86 | $134.52 | $2,421.36 | 2.58% | -$139.50 (-5.45%) |
-| NEE | Stock | AI-Capex | 59 | $84.29 | $4,973.11 | $81.46 | $4,806.14 | 5.13% | -$166.97 (-3.36%) |
-| MU | Stock | AI-Capex | 4 | $930.25 | $3,721.00 | $732.53 | $2,930.12 | 3.13% | -$790.88 (-21.25%) |
-| BHRB | Stock | Financials | 69 | $70.63 | $4,873.47 | $67.00 | $4,623.00 | 4.94% | -$250.47 (-5.14%) |
-| IMAX | Stock | Communication-Services | 93 | $52.50 | $4,882.50 | $50.60 | $4,705.80 | 5.02% | -$176.70 (-3.62%) |
-| VRTX | Stock | Healthcare-GLP1 | 6 | $512.00 | $3,072.00 | $528.72 | $3,172.32 | 3.39% | +$100.32 (+3.27%) |
-| XLK | Sector ETF | AI-Capex | 26 | $186.00 | $4,836.00 | $154.14 | $4,007.64 | 4.28% | -$828.36 (-17.13%) |
-| XLI | Sector ETF | Energy-Transition | 59 | $185.96 | $10,971.64 | $163.46 | $9,644.14 | 10.30% | -$1,327.50 (-12.10%) |
-| AGG | Bond | Diversified-Core | 82 | $97.90 | $8,027.80 | $96.40 | $7,904.80 | 8.44% | -$123.00 (-1.53%) |
-| Cash | — | — | — | — | $9,787.42 | — | $9,787.42 | 10.45% | — |
-| **TOTAL** | — | — | — | — | **$100,045.81** | — | **$93,670.13** | **100.00%** | **-$6,375.68 (-6.37% vs cost)** |
+| AVGO | Stock | AI-Capex | 16 | $354.90 | $5,678.42 | $362.17 | $5,794.72 | 6.12% | +$116.30 (+2.05%) |
+| ETN | Stock | Energy-Transition | 12 | $412.97 | $4,955.64 | $326.51 | $3,918.12 | 4.14% | -$1,037.52 (-20.94%) |
+| COF | Stock | Financials | 35 | $217.40 | $7,609.00 | $171.54 | $6,003.90 | 6.35% | -$1,605.10 (-21.09%) |
+| LLY | Stock | Healthcare-GLP1 | 6 | $1,182.09 | $7,092.54 | $1,359.00 | $8,154.00 | 8.62% | +$1,061.46 (+14.97%) |
+| TJX | Stock | Consumer-Defensive | 35 | $139.48 | $4,881.80 | $136.15 | $4,765.25 | 5.04% | -$116.55 (-2.39%) |
+| GOOGL | Stock | AI-Capex | 17 | $332.93 | $5,659.79 | $273.44 | $4,648.48 | 4.91% | -$1,011.31 (-17.87%) |
+| BALL | Stock | Materials | 106 | $60.97 | $6,462.82 | $64.50 | $6,837.00 | 7.23% | +$374.18 (+5.79%) |
+| PEP | Stock | Consumer-Defensive | 18 | $142.27 | $2,560.86 | $138.42 | $2,491.56 | 2.63% | -$69.30 (-2.71%) |
+| NEE | Stock | AI-Capex | 59 | $84.29 | $4,973.11 | $80.74 | $4,763.66 | 5.04% | -$209.45 (-4.21%) |
+| MU | Stock | AI-Capex | 4 | $930.25 | $3,721.00 | $803.38 | $3,213.52 | 3.40% | -$507.48 (-13.64%) |
+| BHRB | Stock | Financials | 69 | $70.63 | $4,873.47 | $67.43 | $4,652.67 | 4.92% | -$220.80 (-4.53%) |
+| IMAX | Stock | Communication-Services | 93 | $52.50 | $4,882.50 | $50.75 | $4,719.75 | 4.99% | -$162.75 (-3.33%) |
+| VRTX | Stock | Healthcare-GLP1 | 6 | $512.00 | $3,072.00 | $532.57 | $3,195.42 | 3.38% | +$123.42 (+4.02%) |
+| XLK | Sector ETF | AI-Capex | 26 | $186.00 | $4,836.00 | $158.38 | $4,117.88 | 4.35% | -$718.12 (-14.85%) |
+| XLI | Sector ETF | Energy-Transition | 59 | $185.96 | $10,971.64 | $163.61 | $9,652.99 | 10.20% | -$1,318.65 (-12.02%) |
+| AGG | Bond | Diversified-Core | 82 | $97.90 | $8,027.80 | $96.22 | $7,890.04 | 8.34% | -$137.76 (-1.72%) |
+| Cash | — | — | — | — | $9,787.42 | — | $9,791.04 | 10.35% | — |
+| **TOTAL** | — | — | — | — | **$100,049.43** | — | **$94,610.00** | **100.00%** | **-$5,439.43 (-5.44% vs cost)** |
 
 ## Theme Exposure
 
 | Theme | Positions | Mkt Value | % NAV |
 |---|---|---|---|
-| AI-Capex | AVGO, GOOGL, NEE, MU, XLK | $21,563.56 | 23.02% |
-| Energy-Transition | ETN, XLI | $13,491.94 | 14.40% |
-| Healthcare-GLP1 | LLY, VRTX | $11,423.22 | 12.20% |
-| Financials | COF, BHRB | $10,632.85 | 11.35% |
-| Diversified-Core | AGG | $7,904.80 | 8.44% |
-| Consumer-Defensive | TJX, PEP | $7,203.76 | 7.69% |
-| Materials | BALL | $6,956.78 | 7.43% |
-| Communication-Services | IMAX | $4,705.80 | 5.02% |
+| AI-Capex | AVGO, GOOGL, NEE, MU, XLK | $22,538.26 | 23.82% |
+| Energy-Transition | ETN, XLI | $13,571.11 | 14.34% |
+| Healthcare-GLP1 | LLY, VRTX | $11,349.42 | 12.00% |
+| Financials | COF, BHRB | $10,656.57 | 11.26% |
+| Diversified-Core | AGG | $7,890.04 | 8.34% |
+| Consumer-Defensive | TJX, PEP | $7,256.81 | 7.67% |
+| Materials | BALL | $6,837.00 | 7.23% |
+| Communication-Services | IMAX | $4,719.75 | 4.99% |
 
 (Cash is intentionally excluded from theme exposure — it carries no thematic risk.)
 
 ---
 
 ## Trade Log (reverse-chronological)
+
+### 2026-12-14 — Cycle #69 (HEAVY): full research pass, no trades
+
+Prices at the Dec 14 open (stockanalysis.com quote pages, 9:49-10:07 ET). **Single-source note:** one quote page per mark, opening prints, provisional. NAV $94,610.00 (-5.39%) vs blended benchmark $93,350.25 (-6.65%) and SPY $710.50 (-7.26%). Cash +$3.62 (3 days at 4.5%/yr). **Rule 5:** no ±10% move and no found earnings/rating/corporate event, so every ADD/TRIM blocked. **Rule 1:** AVGO locked (12-10 ADD). No tickers sold in 30 days (rule 2). 0 new positions this week (rule 7). **Rule 4 / cash:** cash ~$330 above the 10% floor (0.35% NAV, under the 0.5% minimum), so no buy fundable; Step 4 screen not run. **Research depth:** abbreviated; relied on opening quotes, no fresh fundamentals/news refresh beyond quote pages. Slippage paid: $0.00. Turnover: 0. Theme caps: AI-Capex 23.82% (under 25% cap and 27% band); no stock above 9% (LLY 8.62%); XLI 10.20%. No hedge position is held (unchanged from prior cycles).
+
+- **AVGO** (AI-Capex) — reaffirmed — no action. $333.08 → $362.17 (+8.7%). Rule 1 lock (12-10 ADD) also applies. +8.7% on no news found; below the ±10% trigger. 6.12% NAV.
+- **ETN** (Energy-Transition) — reaffirmed — no action. $320.65 → $326.51 (+1.8%). Below the ±10% trigger; no new information. 4.14% NAV.
+- **COF** (Financials) — reaffirmed — no action. $171.71 → $171.54 (-0.1%). Below the ±10% trigger; no new information. 6.35% NAV.
+- **LLY** (Healthcare-GLP1) — reaffirmed — no action. $1,375.15 → $1,359.00 (-1.2%). -1.2%, no new information; near but under 10% cap. 8.62% NAV.
+- **TJX** (Consumer-Defensive) — reaffirmed — no action. $136.64 → $136.15 (-0.4%). Below the ±10% trigger; no new information. 5.04% NAV.
+- **GOOGL** (AI-Capex) — reaffirmed — no action. $264.14 → $273.44 (+3.5%). No company event found; rebound from 52-week-low zone. 4.91% NAV.
+- **BALL** (Materials) — reaffirmed — no action. $65.63 → $64.50 (-1.7%). Below the ±10% trigger; no new information. 7.23% NAV.
+- **PEP** (Consumer-Defensive) — reaffirmed — no action. $134.52 → $138.42 (+2.9%). +2.9%, no news found. 2.63% NAV.
+- **NEE** (AI-Capex) — reaffirmed — no action. $81.46 → $80.74 (-0.9%). Below the ±10% trigger; no new information. 5.04% NAV.
+- **MU** (AI-Capex) — reaffirmed — no action. $732.53 → $803.38 (+9.7%). +9.7%, just under the ±10% trigger; no company event found. FQ1 report 12-17 is the decisive test; cash cannot fund an add. 3.40% NAV.
+- **BHRB** (Financials) — reaffirmed — no action. $67.00 → $67.43 (+0.6%). Below the ±10% trigger; no new information. 4.92% NAV.
+- **IMAX** (Communication-Services) — reaffirmed — no action. $50.60 → $50.75 (+0.3%). Below the ±10% trigger; no new information. 4.99% NAV.
+- **VRTX** (Healthcare-GLP1) — reaffirmed — no action. $528.72 → $532.57 (+0.7%). +0.7%, no new information beyond the logged PDUFA extension. 3.38% NAV.
+- **XLK** (AI-Capex) — reaffirmed — no action. $154.14 → $158.38 (+2.8%). Below the ±10% trigger; no new information. 4.35% NAV.
+- **XLI** (Energy-Transition) — reaffirmed — no action. $163.46 → $163.61 (+0.1%). Below the ±10% trigger; no new information. 10.20% NAV.
+- **AGG** (Diversified-Core) — reaffirmed — no action. $96.40 → $96.22 (-0.2%). Below the ±10% trigger; no new information. 8.34% NAV.
 
 ### 2026-12-11 — Cycle #68 (HEAVY): full research pass, no trades
 
