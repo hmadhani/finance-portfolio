@@ -91,6 +91,28 @@ Standardized Options* (theocc.com) — see RESOURCES.md.
 
 ## Entries
 
+### 2026-12-14 — PASS (Cycle #51)
+**Decision:** Open nothing; hold all four positions. The overdue 21-day closes still could not be priced, so no close was made.
+**Market context in plain words:** The Cboe data feed is still blocked ("403 Forbidden" on every request since 2026-11-20). The regime check, mark check and closing-price check all failed again, so today's prices, volatility and Greeks are invisible. Our four trades expire Friday 2026-12-18, 4 days away.
+**Why this strategy (doing nothing):** Rejected: (1) closing at carried 11-19 marks: fills must come from live quotes, so that would invent a price; (2) opening anything new: every entry needs live quotes to prove max loss and liquidity. The cost of waiting is real: the position expiring Friday can no longer be exited early, and all risk is capped by the defined max losses.
+**The trade:** None. Carried values (not live). Capital at risk $4,254.61 (about 8.7% NAV; cap 25%). New positions this week: 0 of 5.
+
+| Position | Expiry | Days left | Max loss $ | Carried mark $/sh | Status |
+|---|---|---|---|---|---|
+| GLD iron condor | 2026-12-18 | 4 | 1,213.00 | -5.375 | held; close not priceable |
+| IWM put calendar | 2026-12-18 / 2027-01-15 | 4 (front) | 1,249.86 | 1.995 | held; close not priceable |
+| SPY iron condor | 2026-12-18 | 4 | 893.75 | -2.985 | held; close not priceable |
+| QQQ iron condor | 2026-12-18 | 4 | 898.00 | -3.085 | held; close not priceable |
+
+**Greeks for the whole book:** Not recomputed; carried from Cycle #34 (delta +21.48, theta +$31.48/day, vega +$11.67/IV pt). Stale.
+**Concept spotlight:** none new today (see the Concept Index for gap risk and calendar vs trading days). The practical point: because every position is defined-risk, the worst case was fixed on the day we opened, which is exactly why an outage like this is survivable.
+**What would prove this wrong:** If the feed returns before Friday and a short strike is deep in the money, the overdue close cost us. If it stays dark, all four settle at intrinsic on 12-18.
+**Reproduce:**
+```
+python3 scripts/options_data.py regime
+python3 scripts/options_data.py mark
+```
+
 ### 2026-12-11 — PASS (Cycle #50)
 **Decision:** Open nothing today; hold all four positions. The 21-day closes that have been overdue since 11-27 still could not be priced, so no close was made.
 **Market context in plain words:** The data feed is still blocked. Cboe (the exchange that publishes option prices) has answered "403 Forbidden" to every request since 2026-11-20. The regime check, the mark check, and the closing-price checks all failed again this morning, so the program cannot see today's prices, volatility, or Greeks. Our four trades expire Friday 2026-12-18, which is 7 calendar days away. A news search for today found no dated coverage of this session and no clear hard event that changes the four trades.
