@@ -14,18 +14,18 @@ Machine state: `options/data/positions.json`
 | Field | Value |
 |---|---|
 | Inception | 2026-10-01 (BXM/PUT/VIX base levels set 2026-10-02: BXM 2564.68, PUT 3681.24, VIX 15.65) |
-| Cycle # | 51 |
-| NAV | $49,126.29 (degraded — marks carried from 2026-11-19) |
-| Cash | $49,273.29 |
+| Cycle # | 52 |
+| NAV | $49,131.84 (degraded — marks carried from 2026-11-19) |
+| Cash | $49,278.84 |
 | Collateral / max loss reserved | $4,254.61 |
 | Capital at risk (sum of max losses) | $4,254.61 (8.7% NAV) |
 | Net delta (share-equivalents) | +21.48 |
 | Net theta ($/day) | +31.48 |
 | Net vega ($/IV point) | +11.67 |
-| Return since inception | -1.75% |
+| Return since inception | -1.74% |
 | BXM since inception | -3.77% (as of 2026-11-19; BXM unavailable 11-20 through 12-04) |
 | PUT since inception | -3.10% (as of 2026-11-19; PUT unavailable 11-20 through 12-04) |
-| Regime | UNKNOWN since 2026-11-20 (Cboe 403 on every call through 2026-12-14) — treated as stress; last known 11-19: VIX 25.59 / VIX3M 24.87, backwardation, VIX 1y pct 95.2 |
+| Regime | UNKNOWN since 2026-11-20 (Cboe 403 on every call through 2026-12-15) — treated as stress; last known 11-19: VIX 25.59 / VIX3M 24.87, backwardation, VIX 1y pct 95.2 |
 
 ## Open Positions
 
@@ -103,10 +103,19 @@ Append-only. One row per cycle.
 | 2026-12-10 | 49 (degraded — Cboe 403, marks carried; 1 day interest) | $49,104.10 | — | — | — |
 | 2026-12-11 | 50 (degraded — Cboe 403, marks carried; 1 day interest) | $49,109.65 | — | — | — |
 | 2026-12-14 | 51 (degraded — Cboe 403, marks carried; 3 days interest) | $49,126.29 | — | — | — |
+| 2026-12-15 | 52 (degraded — Cboe 403, marks carried; 1 day interest) | $49,131.84 | — | — | — |
 
 ## Daily Decision Log
 
 Reverse-chronological. One heading per cycle: `### YYYY-MM-DD — Cycle #N: <summary>`.
+
+### 2026-12-15 — Cycle #52: DEGRADED (17th straight cycle) — Cboe HTTP 403 on every call; 21_dte overdue on all four positions (3 DTE, expiry 12-18), closes unpriceable; all held with carried marks; no new trades
+
+- `regime` exited 1 (vix, vix3m, bxm, put all HTTP 403) → degraded mode. `mark` exited 0 but all four positions returned `error: HTTPError: HTTP Error 403: Forbidden`. Nothing opened (STEP 4 skipped); no `scan`, no `record-iv`.
+- Date-based triggers: `21_dte` overdue since 11-27 on all four; expiry 2026-12-18 is 3 calendar days away. Closes need live quotes (same 403 at chain load in every prior attempt), so no close; held. Expiration settles at intrinsic on 12-18 if the feed stays dark.
+- HOLD all four with carried marks from 2026-11-19: GLD -5.375, IWM 1.995, SPY -2.985, QQQ -3.085 (NOT live). GAP: stop_loss/profit_target not evaluable. News check not run this cycle.
+- Interest accrued $5.55 (1 day at 4.5% on $44,996.49 unreserved cash). NAV $49,131.84 = cash $49,278.84 + carried position values −$147.00. Return since inception −1.74%.
+- Ledger: one PASS entry written.
 
 ### 2026-12-14 — Cycle #51: DEGRADED (16th straight cycle) — Cboe HTTP 403 on every call; 21_dte overdue on all four positions (4 DTE, expiry 12-18), closes unpriceable; all held with carried marks; no new trades
 
