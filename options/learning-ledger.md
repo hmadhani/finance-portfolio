@@ -91,6 +91,19 @@ Standardized Options* (theocc.com) — see RESOURCES.md.
 
 ## Entries
 
+### 2026-12-17 — PASS (Cycle #54)
+**Decision:** Open nothing; hold all four positions. Closes still could not be priced, so none was made.
+**Market context in plain words:** The Cboe data feed is still blocked ("403 Forbidden" on every request since 2026-11-20), so prices, volatility and Greeks are invisible. Our four trades expire tomorrow, Friday 2026-12-18.
+**Why this strategy (doing nothing):** Rejected: (1) closing at carried 11-19 marks: fills must come from live quotes, so that would invent a price; (2) opening anything new: entries need live quotes to prove max loss and liquidity.
+**The trade:** None. Capital at risk $4,254.61 (about 8.7% NAV; cap 25%). Carried marks (not live): GLD -5.375, IWM 1.995, SPY -2.985, QQQ -3.085 per share. New positions this week: 0 of 5.
+**Concept spotlight:** none new.
+**What would prove this wrong:** If a short strike ends in the money at expiry, the overdue close cost us; max losses are capped by the defined-risk structure.
+**Reproduce:**
+```
+python3 scripts/options_data.py regime
+python3 scripts/options_data.py mark
+```
+
 ### 2026-12-16 — PASS (Cycle #53)
 **Decision:** Open nothing; hold all four positions. The overdue 21-day closes still could not be priced, so no close was made.
 **Market context in plain words:** The Cboe data feed is still blocked ("403 Forbidden" on every request since 2026-11-20), so today's prices, volatility and Greeks are invisible. Our four trades expire Friday 2026-12-18, 2 days away.
