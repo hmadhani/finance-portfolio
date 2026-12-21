@@ -88,8 +88,22 @@ Standardized Options* (theocc.com) — see RESOURCES.md.
 | Pin risk (expiry-week uncertainty near a short strike) | [2026-12-10 PASS](#2026-12-10--pass-cycle-49) |
 | Calendar days vs trading days (why DTE counts weekends) | [2026-12-11 PASS](#2026-12-11--pass-cycle-50) |
 | Gap risk (a stop can be jumped between observations) | [2026-12-11 PASS](#2026-12-11--pass-cycle-50) |
+| Error band on NAV (a total built from old prices is a range, not a point) | [2026-12-21 PASS](#2026-12-21--pass-cycle-56) |
 
 ## Entries
+
+### 2026-12-21 — PASS (Cycle #56)
+**Decision:** Open nothing. Hold the four expired positions unsettled, because settling them needs a closing price this cycle cannot get.
+**Market context in plain words:** Our four option trades expired on Friday 2026-12-18. An expired option is settled at its intrinsic value: how far in the money it is at expiry, or zero if it finished out of the money. To settle we need the underlying's closing price on 12-18. The Cboe feed is still blocked ("403 Forbidden" on every request since 2026-11-20), so the tool cannot see any price, closing or otherwise. Monday 2026-12-21 is a normal trading day; the market is open, we just cannot see it.
+**Why this strategy (doing nothing):** Rejected: (1) settling with the 11-19 carried marks, since those are a month-old price for positions that no longer exist in that form, not a settlement; (2) looking up closing prices on a news or quote site, since the rules allow prices only from `options_data.py`, which keeps every number traceable; (3) opening anything new, since a new trade needs a live chain and a `price-spread` with live quotes.
+**The trade:** None. Interest of $16.66 accrued on unreserved cash. Capital at risk is still $4,254.61 (about 8.7% of NAV; cap 25%) because the max losses stay booked until settlement. Carried, not live, marks: GLD -5.375, IWM 1.995, SPY -2.985, QQQ -3.085 per share. NAV $49,165.15 (carried). New positions this week: 0 of 5.
+**Concept spotlight:** **Error band on NAV.** NAV is a total of every position's value. When a position's price is old, the total is only an estimate with a range around it. Here the four marks are one month old, and the sensitivity is simple: each position's value moves by $100 per $1 per share for one lot, and by $500 per $1 for the five-lot IWM calendar. Move every mark by $1 per share and NAV moves by $800. So the $147 total of carried position values could be hundreds of dollars off in either direction once real settlement prices arrive.
+**What would prove this wrong:** If a short strike finished in the money on 12-18, the settled loss is bounded by the booked max losses: GLD $1,213.00, IWM $1,249.86, SPY $893.75, QQQ $898.00, total $4,254.61. That bound is the worst case, not the expected result. The NAV range above shows how little the carried number tells us until settlement.
+**Reproduce:**
+```
+python3 scripts/options_data.py --asof 2026-12-21 regime
+python3 scripts/options_data.py --asof 2026-12-21 mark
+```
 
 ### 2026-12-18 — PASS (Cycle #55)
 **Decision:** Open nothing; hold all four positions through their expiry today. No close was possible.
