@@ -89,8 +89,23 @@ Standardized Options* (theocc.com) — see RESOURCES.md.
 | Calendar days vs trading days (why DTE counts weekends) | [2026-12-11 PASS](#2026-12-11--pass-cycle-50) |
 | Gap risk (a stop can be jumped between observations) | [2026-12-11 PASS](#2026-12-11--pass-cycle-50) |
 | Error band on NAV (a total built from old prices is a range, not a point) | [2026-12-21 PASS](#2026-12-21--pass-cycle-56) |
+| Leftover leg (what a calendar becomes after its front leg expires) | [2026-12-22 PASS](#2026-12-22--pass-cycle-57) |
 
 ## Entries
+
+### 2026-12-22 — PASS (Cycle #57)
+**Decision:** Open nothing. Keep holding the expired positions unsettled and the one surviving IWM leg unpriced.
+**Market context in plain words:** We still cannot see the market. Cboe has moved its data to a new address, and that address refuses our requests ("403 Forbidden"). VIX, VIX3M, BXM, PUT and every option chain are missing, so there are no market numbers to report. With volatility unknown, the rules treat the market as stressed.
+**Why this strategy (doing nothing):** Rejected: (1) selling the leftover IWM puts, because a sale needs a live bid and ask and we have neither; (2) settling the expired trades at the 11-19 marks, because those are old prices, not the 12-18 closing prices that decide settlement.
+**The trade:** None, so there is no legs table, payoff diagram, breakeven or probability to show. Interest of $5.56 accrued. Booked capital at risk stays at $4,254.61 (8.7% of NAV; cap 25%). NAV $49,170.71 uses carried marks. New positions this week: 0 of 5.
+**Greeks in dollars:** Not available today. The Header's figures date from the last live marks and include legs that have since expired, so do not read them as current.
+**Concept spotlight:** **Leftover leg.** A calendar spread has two options at the same strike: one sold with a near expiry, one bought with a later expiry. Ours was 5 short IWM 270 puts expiring 2026-12-18 and 5 long IWM 270 puts expiring 2027-01-15. The short puts are gone, so the long puts now stand alone, and the trade behaves differently. As a calendar it wanted IWM to sit near 270 while the short puts decayed faster than the long ones. Alone, the long puts gain if IWM falls and lose if it rises. Time decay now works against us, because no short option is left to earn it. From here the most these puts can lose is whatever they are worth today, a price we cannot see. That is separate from the short puts' settlement, which is still owed. Normally we would have closed both legs together at 21 DTE to avoid ending up here.
+**What would prove this wrong:** If IWM has risen well above 270, the leftover puts may be losing value each day we cannot sell them. If it has fallen well below 270, they may hold a gain we cannot collect. The booked maximum loss for the whole calendar is $1,249.86.
+**Reproduce:**
+```
+python3 scripts/options_data.py --asof 2026-12-22 regime
+python3 scripts/options_data.py --asof 2026-12-22 mark
+```
 
 ### 2026-12-21 — PASS (Cycle #56)
 **Decision:** Open nothing. Hold the four expired positions unsettled, because settling them needs a closing price this cycle cannot get.
