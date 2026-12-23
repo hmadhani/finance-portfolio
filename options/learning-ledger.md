@@ -93,6 +93,20 @@ Standardized Options* (theocc.com) — see RESOURCES.md.
 
 ## Entries
 
+### 2026-12-23 — PASS (Cycle #58)
+**Decision:** Open nothing. Keep holding the expired positions unsettled and the surviving IWM puts unpriced.
+**Market context in plain words:** News reports say US stocks fell on Tuesday 12-22, led by chip makers, with small companies (the kind IWM holds) also lower. That is background only: Cboe still refuses our requests ("403 Forbidden"), so VIX, VIX3M, BXM, PUT and every option chain are missing. With volatility unknown, the rules treat the market as stressed.
+**Why this strategy (doing nothing):** Rejected: (1) selling the leftover IWM puts because small caps slipped, since a headline gives a direction, not the bid we would be paid; (2) opening a new trade, since max loss and liquidity cannot be proven without live quotes.
+**The trade:** None, so there is no legs table, payoff diagram, breakeven or probability to show. Interest of $5.56 accrued. Booked capital at risk stays at $4,254.61 (8.7% of NAV; cap 25%). NAV $49,176.27 uses carried 11-19 marks. New positions this week: 0 of 5.
+**Greeks in dollars:** Not available today. The Header's figures are old and include expired legs.
+**Concept spotlight:** none new. The leftover IWM puts are explained in the [2026-12-22 entry](#2026-12-22--pass-cycle-57).
+**What would prove this wrong:** If the IWM puts have gained value and IWM then rebounds, we will have missed a chance to sell them. They have 23 days left and reach our 21-day exit point on 12-25, a market holiday, so tomorrow is the last session before it.
+**Reproduce:**
+```
+python3 scripts/options_data.py --asof 2026-12-23 regime
+python3 scripts/options_data.py --asof 2026-12-23 mark
+```
+
 ### 2026-12-22 — PASS (Cycle #57)
 **Decision:** Open nothing. Keep holding the expired positions unsettled and the one surviving IWM leg unpriced.
 **Market context in plain words:** We still cannot see the market. Cboe has moved its data to a new address, and that address refuses our requests ("403 Forbidden"). VIX, VIX3M, BXM, PUT and every option chain are missing, so there are no market numbers to report. With volatility unknown, the rules treat the market as stressed.
