@@ -14,27 +14,27 @@ Machine state: `options/data/positions.json`
 | Field | Value |
 |---|---|
 | Inception | 2026-10-01 (BXM/PUT/VIX base levels set 2026-10-02: BXM 2564.68, PUT 3681.24, VIX 15.65) |
-| Cycle # | 58 |
-| NAV | $49,176.27 (degraded — marks carried from 2026-11-19) |
-| Cash | $49,323.27 |
+| Cycle # | 59 |
+| NAV | $49,181.83 (degraded — marks carried from 2026-11-19) |
+| Cash | $49,328.83 |
 | Collateral / max loss reserved | $4,254.61 |
 | Capital at risk (sum of max losses) | $4,254.61 (8.7% NAV) |
 | Net delta (share-equivalents) | +21.48 |
 | Net theta ($/day) | +31.48 |
 | Net vega ($/IV point) | +11.67 |
-| Return since inception | -1.65% |
-| BXM since inception | -3.77% (as of 2026-11-19; BXM unavailable 11-20 through 12-23) |
-| PUT since inception | -3.10% (as of 2026-11-19; PUT unavailable 11-20 through 12-23) |
-| Regime | UNKNOWN since 2026-11-20 (Cboe 403 on every call through 2026-12-23) — treated as stress; last known 11-19: VIX 25.59 / VIX3M 24.87, backwardation, VIX 1y pct 95.2 |
+| Return since inception | -1.64% |
+| BXM since inception | -3.77% (as of 2026-11-19; BXM unavailable 11-20 through 12-24) |
+| PUT since inception | -3.10% (as of 2026-11-19; PUT unavailable 11-20 through 12-24) |
+| Regime | UNKNOWN since 2026-11-20 (Cboe 403 on every call through 2026-12-24) — treated as stress; last known 11-19: VIX 25.59 / VIX3M 24.87, backwardation, VIX 1y pct 95.2 |
 
 ## Open Positions
 
 | ID | Symbol | Strategy | Opened | Expiry | Qty | Entry $/sh | Mark $/sh | P&L $ | % of basis | Max loss $ | DTE | Triggers |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-11-10-GLD-IC-1 | GLD | iron_condor | 2026-11-10 | 2026-12-18 | 1 | -2.87 | -5.375 | -250.50 | -87.3% | 1213.00 | −5 | EXPIRED 2026-12-18; not settled (no settlement price, Cboe 403 through 12-23); mark carried from 11-19, NOT live |
-| 2026-11-11-IWM-PCAL-1 | IWM | put_calendar | 2026-11-11 | 2026-12-18 / 2027-01-15 | 5 | 1.6725 | 1.995 | +161.25 | +19.3% | 1249.86 | −5 front / 23 back | Front short leg EXPIRED 2026-12-18, not settled; back leg 2027-01-15 still open; mark carried from 11-19, NOT live |
-| 2026-11-13-SPY-IC-1 | SPY | iron_condor | 2026-11-13 | 2026-12-18 | 1 | -3.0625 | -2.985 | +7.75 | +2.5% | 893.75 | −5 | EXPIRED 2026-12-18; not settled (no settlement price, Cboe 403 through 12-23); mark carried from 11-19, NOT live |
-| 2026-11-16-QQQ-IC-1 | QQQ | iron_condor | 2026-11-16 | 2026-12-18 | 1 | -3.02 | -3.085 | -6.50 | -2.2% | 898.00 | −5 | EXPIRED 2026-12-18; not settled (no settlement price, Cboe 403 through 12-23); mark carried from 11-19, NOT live |
+| 2026-11-10-GLD-IC-1 | GLD | iron_condor | 2026-11-10 | 2026-12-18 | 1 | -2.87 | -5.375 | -250.50 | -87.3% | 1213.00 | −6 | EXPIRED 2026-12-18; not settled (no settlement price, Cboe 403 through 12-24); mark carried from 11-19, NOT live |
+| 2026-11-11-IWM-PCAL-1 | IWM | put_calendar | 2026-11-11 | 2026-12-18 / 2027-01-15 | 5 | 1.6725 | 1.995 | +161.25 | +19.3% | 1249.86 | −6 front / 22 back | Front short leg EXPIRED 2026-12-18, not settled; back leg 2027-01-15 still open; mark carried from 11-19, NOT live |
+| 2026-11-13-SPY-IC-1 | SPY | iron_condor | 2026-11-13 | 2026-12-18 | 1 | -3.0625 | -2.985 | +7.75 | +2.5% | 893.75 | −6 | EXPIRED 2026-12-18; not settled (no settlement price, Cboe 403 through 12-24); mark carried from 11-19, NOT live |
+| 2026-11-16-QQQ-IC-1 | QQQ | iron_condor | 2026-11-16 | 2026-12-18 | 1 | -3.02 | -3.085 | -6.50 | -2.2% | 898.00 | −6 | EXPIRED 2026-12-18; not settled (no settlement price, Cboe 403 through 12-24); mark carried from 11-19, NOT live |
 
 ## Closed Positions
 
@@ -110,10 +110,22 @@ Append-only. One row per cycle.
 | 2026-12-21 | 56 (degraded — Cboe 403, marks carried; 4 positions expired 12-18 and unsettled; 3 days interest) | $49,165.15 | — | — | — |
 | 2026-12-22 | 57 (degraded — Cboe 403, marks carried; 4 positions expired 12-18 and unsettled; 1 day interest) | $49,170.71 | — | — | — |
 | 2026-12-23 | 58 (degraded — Cboe 403, marks carried; 4 positions expired 12-18 and unsettled; 1 day interest) | $49,176.27 | — | — | — |
+| 2026-12-24 | 59 (degraded — Cboe 403, marks carried; 4 positions expired 12-18 and unsettled; 1 day interest) | $49,181.83 | — | — | — |
 
 ## Daily Decision Log
 
 Reverse-chronological. One heading per cycle: `### YYYY-MM-DD — Cycle #N: <summary>`.
+
+### 2026-12-24 — Cycle #59: DEGRADED (24th straight cycle) — Cboe HTTP 403 on every call; four positions expired 12-18 still unsettled; held with carried marks; no new trades
+
+- `regime` exited 1 (vix, vix3m, bxm, put all HTTP 403) → degraded mode. `mark` exited 0; all four positions returned `error: HTTPError: HTTP Error 403: Forbidden`, so no triggers were emitted. Nothing opened (STEP 4 skipped); no `scan`, `price-spread`, or `record-iv`. Half session today (1pm ET close).
+- Cause unchanged: `cdn.cboe.com` redirects to `cdn-api.cboe.com`, which returned 403 again today. NEEDS A HUMAN: choose a permitted data source for `scripts/optlib/chain.py`, and supply or approve a source for the 2026-12-18 closing prices.
+- GAP — GLD, SPY and QQQ iron condors: HOLD, expired 12-18, not settled (no closing prices available from `options_data.py`). positions.json unchanged.
+- GAP — IWM put calendar: HOLD. Short front leg expired 12-18, not settled. Back leg (5 long IWM 270 puts, 2027-01-15, 22 DTE) is open and unpriced. No trigger today; it reaches 21 DTE on 2026-12-25, a market holiday, so the first session on which the time exit applies is Monday 2026-12-28 (18 DTE). Closing it then still needs live quotes.
+- Carried marks from 2026-11-19 (NOT live): GLD -5.375, IWM 1.995, SPY -2.985, QQQ -3.085; total position value -$147.00. NAV is an estimate until settlement. Header Greeks are also carried and still include the expired legs.
+- News check (WebSearch): reports describe US stocks, small caps included, closing higher on 12-23 and trading higher again today after a US-China trade truce extension. Direction only; no index level is recorded here. A rise in small caps works against the long IWM puts, but it is not a hard risk event, so no news-based close (and none could be priced).
+- Interest accrued $5.56 (1 day at 4.5% on $45,068.66 unreserved cash). NAV $49,181.83 = cash $49,328.83 + carried position value -$147.00. Return since inception -1.64%.
+- Ledger: one PASS entry written.
 
 ### 2026-12-23 — Cycle #58: DEGRADED (23rd straight cycle) — Cboe HTTP 403 on every call; four positions expired 12-18 still unsettled; held with carried marks; no new trades
 
