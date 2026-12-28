@@ -93,6 +93,20 @@ Standardized Options* (theocc.com) — see RESOURCES.md.
 
 ## Entries
 
+### 2026-12-28 — PASS (Cycle #60)
+**Decision:** Open nothing. Keep holding the expired positions unsettled and the surviving IWM puts unpriced, even though their time-based exit point has now arrived.
+**Market context in plain words:** Monday 12-28 is the first trading day after the Christmas holiday. We still cannot see the market: Cboe refused both attempts today ("403 Forbidden"), so VIX, VIX3M, BXM, PUT and every option price are missing. With volatility unknown, the rules treat the market as stressed.
+**Why this strategy (doing nothing):** Rejected: (1) closing the IWM puts because the 21-day clock has run out, since a close needs a bid and an ask, and we have neither, so the sale price would be invented; (2) settling the four expired trades at the 11-19 marks, since those are old prices, not the 12-18 closing prices that decide settlement.
+**The trade:** None, so there is no legs table, payoff diagram, breakeven or probability to show. Interest of $22.23 accrued for four calendar days (Thursday 12-24 to Monday 12-28), because interest counts every calendar day. Booked capital at risk stays at $4,254.61 (8.7% of NAV; cap 25%). NAV $49,204.06 uses carried 11-19 marks. New positions this week: 0 of 5.
+**Greeks in dollars:** Not available today. The Header's figures are old and include the expired legs.
+**Concept spotlight:** none new. The 21-day exit and the leftover puts are explained in the [2026-12-22 entry](#2026-12-22--pass-cycle-57), and the expiry-day rules in the [2026-12-08 entry](#2026-12-08--pass-cycle-47).
+**What would prove this wrong:** The IWM puts are now 18 days from expiry, past the 21-day point, so the plan was to close them today. If IWM has fallen below 270, the puts are worth more than their carried mark and we will have sold them for less than we could have. If IWM has risen, they are worth less, and every day without a sale is a day of time we cannot measure. Either way, the first cycle with live quotes should close them before anything else. The booked maximum loss for the whole calendar remains $1,249.86.
+**Reproduce:**
+```
+python3 scripts/options_data.py --asof 2026-12-28 regime
+python3 scripts/options_data.py --asof 2026-12-28 mark
+```
+
 ### 2026-12-24 — PASS (Cycle #59)
 **Decision:** Open nothing. Keep holding the expired positions unsettled and the surviving IWM puts unpriced.
 **Market context in plain words:** News reports say US stocks rose on Wednesday 12-23 and were higher again today, a half session, after the US and China extended their trade truce. Small companies (the kind IWM holds) rose too. That is background only: Cboe still refuses our requests ("403 Forbidden"), so VIX, VIX3M, BXM, PUT and every option chain are missing. With volatility unknown, the rules treat the market as stressed.

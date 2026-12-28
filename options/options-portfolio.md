@@ -14,18 +14,18 @@ Machine state: `options/data/positions.json`
 | Field | Value |
 |---|---|
 | Inception | 2026-10-01 (BXM/PUT/VIX base levels set 2026-10-02: BXM 2564.68, PUT 3681.24, VIX 15.65) |
-| Cycle # | 59 |
-| NAV | $49,181.83 (degraded — marks carried from 2026-11-19) |
-| Cash | $49,328.83 |
+| Cycle # | 60 |
+| NAV | $49,204.06 (degraded — marks carried from 2026-11-19) |
+| Cash | $49,351.06 |
 | Collateral / max loss reserved | $4,254.61 |
 | Capital at risk (sum of max losses) | $4,254.61 (8.7% NAV) |
 | Net delta (share-equivalents) | +21.48 |
 | Net theta ($/day) | +31.48 |
 | Net vega ($/IV point) | +11.67 |
-| Return since inception | -1.64% |
+| Return since inception | -1.59% |
 | BXM since inception | -3.77% (as of 2026-11-19; BXM unavailable 11-20 through 12-24) |
 | PUT since inception | -3.10% (as of 2026-11-19; PUT unavailable 11-20 through 12-24) |
-| Regime | UNKNOWN since 2026-11-20 (Cboe 403 on every call through 2026-12-24) — treated as stress; last known 11-19: VIX 25.59 / VIX3M 24.87, backwardation, VIX 1y pct 95.2 |
+| Regime | UNKNOWN since 2026-11-20 (Cboe 403 on every call through 2026-12-28) — treated as stress; last known 11-19: VIX 25.59 / VIX3M 24.87, backwardation, VIX 1y pct 95.2 |
 
 ## Open Positions
 
@@ -111,10 +111,22 @@ Append-only. One row per cycle.
 | 2026-12-22 | 57 (degraded — Cboe 403, marks carried; 4 positions expired 12-18 and unsettled; 1 day interest) | $49,170.71 | — | — | — |
 | 2026-12-23 | 58 (degraded — Cboe 403, marks carried; 4 positions expired 12-18 and unsettled; 1 day interest) | $49,176.27 | — | — | — |
 | 2026-12-24 | 59 (degraded — Cboe 403, marks carried; 4 positions expired 12-18 and unsettled; 1 day interest) | $49,181.83 | — | — | — |
+| 2026-12-28 | 60 (degraded — Cboe 403 on regime and mark, marks carried; 4 positions expired 12-18 and unsettled; 4 days interest) | $49,204.06 | — | — | — |
 
 ## Daily Decision Log
 
 Reverse-chronological. One heading per cycle: `### YYYY-MM-DD — Cycle #N: <summary>`.
+
+### 2026-12-28 — Cycle #60: DEGRADED (25th straight cycle) — Cboe HTTP 403 on every call; four positions expired 12-18 still unsettled; IWM back leg now past its 21-DTE exit point (unpriced); held with carried marks; no new trades
+
+- `regime` exited 1 (vix, vix3m, bxm, put all HTTP 403; retried once, same result) → degraded mode. `mark` exited 0; all four positions returned `error: HTTPError: HTTP Error 403: Forbidden`, so no triggers were emitted. Nothing opened (STEP 4 skipped); no `scan`, `price-spread`, or `record-iv`.
+- Date-based check (from positions.json, no quote needed): the GLD, SPY and QQQ iron condors and the IWM short front leg expired 2026-12-18 and are still unsettled. The IWM back leg (5 long 270 puts, 2027-01-15) is 18 calendar days from expiry, so the 21-DTE exit applies today. It needs a live quote to close, so it is HELD and logged as a GAP, not closed.
+- GAP — expired, not settled: settling at intrinsic needs the 12-18 closing prices, which no `options_data.py` command can supply while Cboe is blocked. positions.json unchanged.
+- HOLD with carried marks from 2026-11-19 (NOT live): GLD -5.375, IWM 1.995, SPY -2.985, QQQ -3.085; total position value -$147.00. Each $1/sh move in all four marks moves NAV by $800, so NAV is a range until settled.
+- News check: not run. No position can be acted on without a price, and no hard risk event is known.
+- Interest accrued $22.23 (4 calendar days, Thu 12-24 → Mon 12-28, at 4.5% on $45,074.22 unreserved cash). NAV $49,204.06 = cash $49,351.06 + carried position value -$147.00. Return since inception -1.59%.
+- Net delta/theta/vega in the Header are carried from the last live marks (cycle #34), not recomputed.
+- Ledger: one PASS entry written.
 
 ### 2026-12-24 — Cycle #59: DEGRADED (24th straight cycle) — Cboe HTTP 403 on every call; four positions expired 12-18 still unsettled; held with carried marks; no new trades
 
